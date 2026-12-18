@@ -34,7 +34,7 @@ const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} translate="no">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,6 +48,7 @@ const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
         }
         {!noindex && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
         <meta name="color-scheme" content="light dark" />
+        <meta name="google" content="notranslate" />
         <meta name="theme-color" content="#f1ecdf" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#0a0d0a" media="(prefers-color-scheme: dark)" />
         {
