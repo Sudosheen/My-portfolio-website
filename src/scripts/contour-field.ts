@@ -18,6 +18,7 @@ void main() { gl_Position = vec4(p, 0.0, 1.0); }`;
 
 const FRAGMENT = `#version 300 es
 precision highp float;
+precision highp int;
 uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uPointer;
@@ -30,10 +31,12 @@ uniform float uLines;
 uniform float uMode;
 out vec4 color;
 
+// Integer hash of a lattice point. A fract() hash on large floats rounds differently between neighbouring
+// cells on some GPUs (Direct3D), which drew the noise lattice as long dashed lines.
 float hash(vec2 p) {
-    p = fract(p * vec2(123.34, 456.21));
-    p += dot(p, p + 45.32);
-    return fract(p.x * p.y);
+    uvec2 q = uvec2(ivec2(p)) * uvec2(1597334673u, 3812015801u);
+    uint n = (q.x ^ q.y) * 1597334673u;
+    return float(n >> 8u) / 16777216.0;
 }
 
 float noise(vec2 p) {
