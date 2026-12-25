@@ -38,11 +38,17 @@ const switcher = (Object.keys(languages) as Lang[]).map((l) => ({
     href: otherLangHref(Astro.url.pathname, l),
     current: l === lang,
 }));
+
+// The nav drops under the controls only when one row cannot hold everything; French labels need more room.
+const [navRow, controlsRow] =
+    lang === 'fr'
+        ? ['min-[62rem]:order-none min-[62rem]:w-auto', 'min-[62rem]:ml-0']
+        : ['min-[56rem]:order-none min-[56rem]:w-auto', 'min-[56rem]:ml-0'];
 ---
 
 <div class="hdr-bar no-print" data-spy-bar aria-hidden="true" hidden={!meter}></div>
 <header class="site-header no-print top-3 z-40 mx-auto w-full max-w-[70rem] px-4 pt-3 md:sticky md:px-6">
-    <div data-meter={meter ? '' : undefined} class="module tk hdr flex flex-wrap items-center justify-between gap-x-5 gap-y-2 px-3">
+    <div data-meter={meter ? '' : undefined} class="module tk hdr flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-2 md:gap-x-5 md:px-3">
         <div class="flex items-center gap-4">
             <a
                 href={home}
@@ -54,7 +60,7 @@ const switcher = (Object.keys(languages) as Lang[]).map((l) => ({
             </a>
         </div>
 
-        <nav aria-label={t.a11y.nav} class="hdr-nav order-last w-full md:order-none md:w-auto">
+        <nav aria-label={t.a11y.nav} class:list={['hdr-nav order-last w-full', navRow]}>
             <ul class="mono">
                 {
                     links.map((l) => (
@@ -69,7 +75,7 @@ const switcher = (Object.keys(languages) as Lang[]).map((l) => ({
             </ul>
         </nav>
 
-        <div class="flex items-center gap-2">
+        <div class:list={['ml-auto flex items-center gap-2', controlsRow]}>
             <div class="seg" role="group" aria-label={t.a11y.theme}>
                 <button type="button" data-theme-set="light" aria-pressed="true">{t.chrome.day}</button>
                 <button type="button" data-theme-set="dark" aria-pressed="false">{t.chrome.night}</button>
@@ -91,7 +97,7 @@ const switcher = (Object.keys(languages) as Lang[]).map((l) => ({
             </div>
             <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="true">
                 <i class="led" aria-hidden="true"></i>
-                {t.chrome.motion}
+                <span class="max-[30rem]:sr-only">{t.chrome.motion}</span>
                 <span aria-hidden="true">
                     <span data-state="on">{t.chrome.motionOn}</span><span data-state="off">{t.chrome.motionOff}</span>
                 </span>

@@ -161,18 +161,17 @@
 
     /* Small screens: tighter controls, logo and controls share a row. */
     @media (max-width: 47.99rem) {
-        .hdr {
-            column-gap: 0.5rem;
+        /* Tight enough that the controls stay beside the name on a 375px phone, French included. */
+        .hdr .name-link .mono {
+            letter-spacing: 0.03em;
         }
 
-        /* The nav LEDs make way so all five links fit one row; the current section stays underlined. */
-        .hdr-nav .hdr-link .led {
-            display: none;
+        .hdr .seg {
+            margin-right: -0.125rem;
         }
 
-        /* Same 11px text, tighter gaps and tracking, any slack spread evenly: the five links keep to one row. */
+        /* Same 11px text, tighter gaps and tracking: the five links keep to one row. */
         .hdr-nav ul {
-            justify-content: space-between;
             column-gap: 0.4375rem;
         }
 
@@ -187,6 +186,20 @@
 
         .motion-toggle {
             gap: 0.3125rem;
+        }
+    }
+
+    /* The nav LEDs make way only where five links with them no longer fit one row; French labels are
+       longer. The current section stays underlined. */
+    @media (max-width: 22.49rem) {
+        .hdr-nav .hdr-link .led {
+            display: none;
+        }
+    }
+
+    @media (max-width: 25.99rem) {
+        :lang(fr) .hdr-nav .hdr-link .led {
+            display: none;
         }
     }
 }
